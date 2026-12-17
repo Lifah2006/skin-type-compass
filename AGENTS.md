@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Data lives in Lovable Cloud and is read in the browser through `src/lib/queries.ts` query options (loader `ensureQueryData` + `useSuspenseQuery`); row-level rules enforce who sees what, so no page keeps app data in browser storage.
+- Signed-in pages live under `src/routes/_authenticated/`; `_client/` and `admin/` layouts redirect by role, read from `user_roles` via `has_role`. Why: one gate for sign-in, one per role.
+- Quiz scoring is pure code in `src/lib/quiz.ts` with tests in `src/test/quiz.test.ts`; results map to `skin_types.slug`. Why: admins can edit skin type text without breaking scoring.
